@@ -12,14 +12,20 @@
 </details>
    
 
-3. **Установка Golang:**
+2. **Установка Golang:**
    Установлен компилятор Go (`go1.22.2 linux/amd64`).
-   ![Версия Go](/img/go-version.PNG)
+<details>
+<summary>Показать скриншот: Версия Go</summary>
 
-4. **Fork репозитория:**
+![Версия Go](/img/go-version.PNG)
+
+</details>
+  
+
+3. **Fork репозитория:**
    Выполнен форк учебного репозитория: https://github.com
 
-5. **Настройка и запуск Freestyle Project:**
+4. **Настройка и запуск Freestyle Project:**
    Создана задача `Freestyle`, подключён репозиторий `https://github.com` (ветка `*/main`), выполнены шаги сборки `go test .` и `docker build . -t hello-world:v$BUILD_NUMBER`. Сборка завершилась успешно (`Finished: SUCCESS`).
    
 <details>
@@ -37,12 +43,23 @@
 
 1. **Создание проекта Pipeline и описание сборки в виде кода (Declarative Pipeline):**
    Создан проект `Pipeline`, конфигурация сборки переписана в декларативный конвейер (`Git`, `Test`, `Build`).
-   ![Настройки Pipeline](img/pipeline-config.png)
+<details>
+<summary>Показать скриншот: Настройки Pipeline</summary>
+
+![Настройки Pipeline](img/pipeline-config.png)
+
+</details>
+   
 
 2. **Результат выполнения сборки:**
    Сборка `#2` успешно прошла все этапы (`go test .` и `docker build .`) со статусом `Finished: SUCCESS`.
-   ![Успешная сборка Pipeline](img/pipeline-success.png)
+   
+<details>
+<summary>Показать скриншот: Успешная сборка Pipeline</summary>
 
+![Успешная сборка Pipeline](img/pipeline-success.png)
+
+</details>
 ---
 
    ### Задание 3
