@@ -16,7 +16,7 @@
 4. **Настройка и запуск Freestyle Project:**
    Создана задача `Freestyle`, подключён репозиторий `https://github.com` (ветка `*/main`), выполнены шаги сборки `go test .` и `docker build . -t hello-world:v$BUILD_NUMBER`. Сборка завершилась успешно (`Finished: SUCCESS`).
    
-   <details>
+<details>
 <summary>Показать скриншот: Успешная сборка Freestyle</summary>
 
 ![Успешная сборка Freestyle](img/freestyle-success.PNG)
