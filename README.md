@@ -45,3 +45,16 @@
    Сборка `#3` завершилась успешно (`Finished: SUCCESS`, код ответа `201 Created`), бинарный файл `app-v3` загружен в репозиторий `netology-raw`.
    ![Успешная сборка с загрузкой в Nexus](img/pipeline-nexus-success.png)
    ![Файл app-v3 в Nexus](img/nexus-artifact.png)
+
+   ---
+
+### Задание 4*
+
+1. **Настройка версионирования с помощью переменной `BUILD_NUMBER`:**
+   Для сохранения истории релизов в имя загружаемого артефакта добавлена встроенная переменная Jenkins `$BUILD_NUMBER` (`app-v$BUILD_NUMBER`).
+   ![Настройки версионирования в Pipeline](img/pipeline-nexus-config.png)
+
+2. **Результат выполнения повторной сборки и история релизов в Nexus:**
+   После повторного запуска конвейера сборка `#5` завершилась успешно (`Finished: SUCCESS`), а в репозитории `netology-raw` сохранена история релизов (`app-v3` и `app-v5`).
+   ![Сборка app-v5](img/pipeline-v5-success.png)
+   ![История релизов в Nexus](img/nexus-releases.png)
