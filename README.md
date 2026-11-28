@@ -16,3 +16,13 @@
 4. **Настройка и запуск Freestyle Project:**
    Создана задача `Freestyle`, подключён репозиторий `https://github.com` (ветка `*/main`), выполнены шаги сборки `go test .` и `docker build . -t hello-world:v$BUILD_NUMBER`. Сборка завершилась успешно (`Finished: SUCCESS`).
    ![Успешная сборка Freestyle](../img/freestyle-success.png)
+
+### Задание 2
+
+1. **Создание проекта Pipeline и описание сборки в виде кода (Declarative Pipeline):**
+   Создан проект `Pipeline`, конфигурация сборки переписана в декларативный конвейер (`Git`, `Test`, `Build`).
+   ![Настройки Pipeline](img/pipeline-config.png)
+
+2. **Результат выполнения сборки:**
+   Сборка `#2` успешно прошла все этапы (`go test .` и `docker build .`) со статусом `Finished: SUCCESS`.
+   ![Успешная сборка Pipeline](img/pipeline-success.png)
