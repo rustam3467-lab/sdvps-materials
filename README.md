@@ -4,16 +4,22 @@
 
 1. **Установка Jenkins:**
    Jenkins развёрнут на виртуальной машине Ubuntu в Yandex Cloud из официального репозитория без использования Docker.
-   ![Дашборд Jenkins](/img/jenkins-dashboard.PNG)
+<details>
+<summary>Показать скриншот: Дашборд Jenkins</summary>
 
-2. **Установка Golang:**
+![Дашборд Jenkins](/img/jenkins-dashboard.PNG)
+
+</details>
+   
+
+3. **Установка Golang:**
    Установлен компилятор Go (`go1.22.2 linux/amd64`).
    ![Версия Go](/img/go-version.PNG)
 
-3. **Fork репозитория:**
+4. **Fork репозитория:**
    Выполнен форк учебного репозитория: https://github.com
 
-4. **Настройка и запуск Freestyle Project:**
+5. **Настройка и запуск Freestyle Project:**
    Создана задача `Freestyle`, подключён репозиторий `https://github.com` (ветка `*/main`), выполнены шаги сборки `go test .` и `docker build . -t hello-world:v$BUILD_NUMBER`. Сборка завершилась успешно (`Finished: SUCCESS`).
    
 <details>
