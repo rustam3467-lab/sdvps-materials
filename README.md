@@ -73,6 +73,7 @@
 ![Репозиторий Nexus](img/nexus-repo.png)
 
 </details>
+
 2. **Изменение Pipeline для сборки бинарного файла Go и загрузки в Nexus:**
    В конвейер добавлена компиляция бинарного файла (`CGO_ENABLED=0 GOOS=linux go build -a -installsuffix nocgo -o app .`) и его отправка в репозиторий `netology-raw` с помощью `curl`.
    
@@ -82,6 +83,7 @@
 ![Настройки Pipeline для Nexus](img/pipeline-nexus-config.png)
 
 </details>
+
 3. **Результат выполнения сборки и проверка артефакта в Nexus:**
    Сборка `#3` завершилась успешно (`Finished: SUCCESS`, код ответа `201 Created`), бинарный файл `app-v3` загружен в репозиторий `netology-raw`.
    
@@ -111,6 +113,7 @@
 ![Настройки версионирования в Pipeline](img/pipeline-nexus-config.png)
 
 </details>
+
 2. **Результат выполнения повторной сборки и история релизов в Nexus:**
    После повторного запуска конвейера сборка `#5` завершилась успешно (`Finished: SUCCESS`), а в репозитории `netology-raw` сохранена история релизов (`app-v3` и `app-v5`).
   
