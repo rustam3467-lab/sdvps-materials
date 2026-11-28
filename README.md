@@ -17,6 +17,8 @@
    Создана задача `Freestyle`, подключён репозиторий `https://github.com` (ветка `*/main`), выполнены шаги сборки `go test .` и `docker build . -t hello-world:v$BUILD_NUMBER`. Сборка завершилась успешно (`Finished: SUCCESS`).
    ![Успешная сборка Freestyle](../img/freestyle-success.PNG)
 
+---
+
 ### Задание 2
 
 1. **Создание проекта Pipeline и описание сборки в виде кода (Declarative Pipeline):**
@@ -26,3 +28,20 @@
 2. **Результат выполнения сборки:**
    Сборка `#2` успешно прошла все этапы (`go test .` и `docker build .`) со статусом `Finished: SUCCESS`.
    ![Успешная сборка Pipeline](img/pipeline-success.png)
+
+---
+
+   ### Задание 3
+
+1. **Установка Sonatype Nexus и создание `raw (hosted)` репозитория:**
+   На виртуальную машину установлен Nexus, создан репозиторий `netology-raw` с типом `raw (hosted)`.
+   ![Репозиторий Nexus](img/nexus-repo.png)
+
+2. **Изменение Pipeline для сборки бинарного файла Go и загрузки в Nexus:**
+   В конвейер добавлена компиляция бинарного файла (`CGO_ENABLED=0 GOOS=linux go build -a -installsuffix nocgo -o app .`) и его отправка в репозиторий `netology-raw` с помощью `curl`.
+   ![Настройки Pipeline для Nexus](img/pipeline-nexus-config.png)
+
+3. **Результат выполнения сборки и проверка артефакта в Nexus:**
+   Сборка `#3` завершилась успешно (`Finished: SUCCESS`, код ответа `201 Created`), бинарный файл `app-v3` загружен в репозиторий `netology-raw`.
+   ![Успешная сборка с загрузкой в Nexus](img/pipeline-nexus-success.png)
+   ![Файл app-v3 в Nexus](img/nexus-artifact.png)
