@@ -66,26 +66,65 @@
 
 1. **Установка Sonatype Nexus и создание `raw (hosted)` репозитория:**
    На виртуальную машину установлен Nexus, создан репозиторий `netology-raw` с типом `raw (hosted)`.
-   ![Репозиторий Nexus](img/nexus-repo.png)
+  
+<details>
+<summary>Показать скриншот: Репозиторий Nexus</summary>
 
+![Репозиторий Nexus](img/nexus-repo.png)
+
+</details>
 2. **Изменение Pipeline для сборки бинарного файла Go и загрузки в Nexus:**
    В конвейер добавлена компиляция бинарного файла (`CGO_ENABLED=0 GOOS=linux go build -a -installsuffix nocgo -o app .`) и его отправка в репозиторий `netology-raw` с помощью `curl`.
-   ![Настройки Pipeline для Nexus](img/pipeline-nexus-config.png)
+   
+<details>
+<summary>Показать скриншот: Настройки Pipeline для Nexus</summary>
 
+![Настройки Pipeline для Nexus](img/pipeline-nexus-config.png)
+
+</details>
 3. **Результат выполнения сборки и проверка артефакта в Nexus:**
    Сборка `#3` завершилась успешно (`Finished: SUCCESS`, код ответа `201 Created`), бинарный файл `app-v3` загружен в репозиторий `netology-raw`.
-   ![Успешная сборка с загрузкой в Nexus](img/pipeline-nexus-success.png)
-   ![Файл app-v3 в Nexus](img/nexus-artifact.png)
+   
+  
+<details>
+<summary>Показать скриншот: Успешная сборка с загрузкой в Nexus</summary>
 
+![Успешная сборка с загрузкой в Nexus](img/pipeline-nexus-success.png)
+
+</details>
+<details>
+<summary>Показать скриншот: Файл app-v3 в Nexus</summary>
+
+![Файл app-v3 в Nexus](img/nexus-artifact.png)
+
+</details>
    ---
 
 ### Задание 4*
 
 1. **Настройка версионирования с помощью переменной `BUILD_NUMBER`:**
    Для сохранения истории релизов в имя загружаемого артефакта добавлена встроенная переменная Jenkins `$BUILD_NUMBER` (`app-v$BUILD_NUMBER`).
-   ![Настройки версионирования в Pipeline](img/pipeline-nexus-config.png)
+   
+<details>
+<summary>Показать скриншот: Настройки версионирования в Pipeline</summary>
 
+![Настройки версионирования в Pipeline](img/pipeline-nexus-config.png)
+
+</details>
 2. **Результат выполнения повторной сборки и история релизов в Nexus:**
    После повторного запуска конвейера сборка `#5` завершилась успешно (`Finished: SUCCESS`), а в репозитории `netology-raw` сохранена история релизов (`app-v3` и `app-v5`).
-   ![Сборка app-v5](img/pipeline-v5-success.png)
-   ![История релизов в Nexus](img/nexus-releases.png)
+  
+  
+
+<details>
+<summary>Показать скриншот: Сборка app-v5</summary>
+
+![Сборка app-v5](img/pipeline-v5-success.png)
+
+</details>
+<details>
+<summary>Показать скриншот: История релизов в Nexus</summary>
+
+![История релизов в Nexus](img/nexus-releases.png)
+
+</details>
